@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>The Cummings Family Quiz — 3D Studio & Phone Buzzers</title>
+<style>
+  :root {
+    --bg-deep: #050711;
+    --panel: rgba(13, 18, 40, 0.9);
+    --panel-border: rgba(255, 255, 255, 0.14);
+    --gold: #fbbf24;
+    --gold-glow: rgba(251, 191, 36, 0.45);
+    --cyan: #38bdf8;
+    --crimson: #e11d48;
+    --emerald: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 10%, #172047 0%, #050711 80%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button, input, select {
+    font-family: inherit;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: rgba(5, 7, 17, 0.88);
+    border-bottom: 1px solid var(--panel-border);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #090d16;
+    box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-cyan {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #fff;
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    border-radius: 9px;
+  }
+
+  /* Landing */
+  .landing-wrap {
+    max-width: 960px;
+    margin: 28px auto;
+    padding: 0 16px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    font-weight: 900;
+    margin: 8px 0;
+    background: linear-gradient(to right, #fde68a, #fbbf24, #f43f5e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 650px;
+    margin: 0 auto 28px;
+    line-height: 1.5;
+  }
+
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .role-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 24px 22px;
+    text-align: left;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* 3D TV Studio Arena */
+  .tv-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 16px 32px;
+  }
+
+  .studio-hud-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .room-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(10, 15, 36, 0.9);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .room-code-big {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+
+  .host-speech-bubble {
+    flex: 1;
+    min-width: 260px;
+    background: linear-gradient(90deg, rgba(159, 18, 57, 0.28), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(244, 63, 94, 0.5);
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffe4e6;
+  }
+
+  /* 3D Perspective Stage Container */
+  .arena-3d-viewport {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border-radius: 24px;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    background: radial-gradient(circle at 50% 25%, #1e2959 0%, #090d20 72%, #040610 100%);
+    overflow: hidden;
+    perspective: 1150px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 0 80px rgba(225, 29, 72, 0.14);
+    margin-bottom: 16px;
+  }
+
+  .arena-3d-world {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Dramatic Arena Floor & Ring */
+  .arena-floor-3d {
+    position: absolute;
+    left: -15%;
+    right: -15%;
+    bottom: -90px;
+    height: 290px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 90px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 46px),
+      radial-gradient(ellipse at 50% 35%, rgba(225, 29, 72, 0.25), rgba(6, 9, 20, 0.96) 72%);
+    transform: rotateX(68deg);
+    transform-origin: 50% 50%;
+    border-top: 2px solid rgba(251, 191, 36, 0.35);
+    pointer-events: none;
+  }
+
+  /* Back Wall Studio Pillar / Logo Arch */
+  .studio-back-arch {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(-120px);
+    width: 68%;
+    max-width: 760px;
+    height: 110px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(9, 13, 28, 0.65));
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px rgba(225, 29, 72, 0.2);
+    pointer-events: none;
+  }
+
+  .studio-back-title {
+    font-size: clamp(1.1rem, 2.3vw, 1.8rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fde68a;
+    text-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+  }
+
+  .studio-back-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    color: #fb7185;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  /* 3D Host Podium (Center-Back) */
+  .host-3d-unit {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateZ(-35px);
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+    transition: transform 0.35s ease;
+  }
+
+  .host-3d-avatar {
+    width: 108px;
+    height: 108px;
+    margin-bottom: -12px;
+    z-index: 2;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.75));
+  }
+
+  .podium-3d-block {
+    width: 100%;
+    background: linear-gradient(180deg, #1e29
